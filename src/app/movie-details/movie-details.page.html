@@ -47,6 +47,7 @@
         color="danger"
         fill="clear"
         (click)="removeRating()"
+        [disabled]="myRating === 0"
       >
         Remove rating
       </ion-button>
