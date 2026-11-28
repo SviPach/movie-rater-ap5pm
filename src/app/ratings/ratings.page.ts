@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Preferences } from '@capacitor/preferences';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/angular';
@@ -11,9 +12,36 @@ import { IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/angular';
 })
 export class RatingsPage implements OnInit {
 
-  constructor() { }
+  movies: any[] = [];
 
-  ngOnInit() {
+  constructor(private changeDetector: ChangeDetectorRef) { }
+
+  async ngOnInit() {
+    const keys = await Preferences.keys();
+
+    const ratingKeys = keys.keys.filter((key) =>
+      key.startsWith('rating_'),
+    );
+
+    for (const key of ratingKeys) {
+      const result = await Preferences.get({ key });
+
+      if (result.value) {
+        const savedData = JSON.parse(result.value);
+
+        const movie =
+          typeof savedData === 'number'
+            ? { rating: savedData }
+            : savedData;
+
+        this.movies.push(movie);
+      }
+    }
+
+    this.changeDetector.detectChanges();
+    console.log('Rated movies:', this.movies);
+
+    console.log('Rating keys:', ratingKeys);
   }
 
 }

@@ -70,10 +70,13 @@ export class MovieDetailsPage {
   }
 
   async saveRating() {
-    console.log("Saving rating:", this.movieId, this.myRating);
     await Preferences.set({
       key: `rating_${this.movieId}`,
-      value: this.myRating.toString(),
+      value: JSON.stringify({
+        rating: this.myRating,
+        title: this.movie.title,
+        poster: this.movie.poster_path,
+      }),
     });
   }
 
@@ -82,10 +85,13 @@ export class MovieDetailsPage {
       key: `rating_${this.movieId}`,
     });
 
-    console.log("Loading rating for:", this.movieId, result.value);
-
     if (result.value) {
-      this.myRating = Number(result.value);
+      const savedData = JSON.parse(result.value);
+
+      this.myRating =
+        typeof savedData === 'number'
+          ? savedData
+          : savedData.rating;
     }
   }
 
