@@ -33,6 +33,7 @@
 
       <ion-select
         [(ngModel)]="myRating"
+        (ionChange)="saveRating()"
         placeholder="Select rating"
       >
         @for (rating of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; track rating) {
