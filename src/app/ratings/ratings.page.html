@@ -16,7 +16,10 @@
     <h1>My Rated Movies:</h1>
     <p>Movies count: {{ movies.length }}</p>
     @for (movie of movies; track $index) {
-      <div class="movie-card">
+      <div
+        class="movie-card"
+        [routerLink]="['/tabs/movie', movie.id]"
+      >
         <img
           [src]="'https://image.tmdb.org/t/p/w200' + movie.poster"
           [alt]="movie.title"

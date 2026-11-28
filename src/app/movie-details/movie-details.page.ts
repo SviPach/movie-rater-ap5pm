@@ -73,6 +73,7 @@ export class MovieDetailsPage {
     await Preferences.set({
       key: `rating_${this.movieId}`,
       value: JSON.stringify({
+        id: this.movieId,
         rating: this.myRating,
         title: this.movie.title,
         poster: this.movie.poster_path,
