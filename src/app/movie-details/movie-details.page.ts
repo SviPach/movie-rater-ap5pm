@@ -10,6 +10,7 @@ import {
   IonTitle,
   IonToolbar,
   IonButtons,
+  IonButton,
   IonBackButton,
   IonSelect,
   IonSelectOption,
@@ -33,6 +34,7 @@ interface Movie {
     IonTitle,
     IonToolbar,
     IonButtons,
+    IonButton,
     IonBackButton,
     DecimalPipe,
     FormsModule,
@@ -85,6 +87,14 @@ export class MovieDetailsPage {
     if (result.value) {
       this.myRating = Number(result.value);
     }
+  }
+
+  async removeRating() {
+    await Preferences.remove({
+      key: `rating_${this.movieId}`,
+    });
+
+    this.myRating = 0;
   }
 
 }
