@@ -1,7 +1,9 @@
 <ion-header translucent="true">
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/tabs/home"></ion-back-button>
+      <ion-back-button
+        [defaultHref]="'/tabs/' + fromPage"
+      ></ion-back-button>
     </ion-buttons>
 
     <ion-title>Movie Details</ion-title>
@@ -9,6 +11,7 @@
 </ion-header>
 
 <ion-content [fullscreen]="true">
+  <!-- <p>Back destination: {{ fromPage }}</p> -->
   @if (movie) {
     <img
       [src]="'https://image.tmdb.org/t/p/w500' + movie.poster_path"

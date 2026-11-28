@@ -19,6 +19,7 @@
       <div
         class="movie-card"
         [routerLink]="['/tabs/movie', movie.id]"
+        [queryParams]="{ from: 'ratings' }"
       >
         <img
           [src]="'https://image.tmdb.org/t/p/w200' + movie.poster"

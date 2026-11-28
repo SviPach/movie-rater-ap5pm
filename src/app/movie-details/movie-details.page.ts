@@ -50,12 +50,19 @@ export class MovieDetailsPage {
 
   movieId: string | null = null;
 
+  fromPage = 'home';
+
   constructor(
     private route: ActivatedRoute,
     private tmdb: Tmdb,
     private changeDetector: ChangeDetectorRef,
   ) {
     this.movieId = this.route.snapshot.paramMap.get("id");
+    this.route.queryParamMap.subscribe((params) => {
+      this.fromPage = params.get('from') || 'home';
+      this.changeDetector.detectChanges();
+    });
+    console.log('Returning to:', this.fromPage);
     console.log('Current movie ID:', this.movieId);
 
     this.loadRating();
