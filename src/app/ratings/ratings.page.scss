@@ -1,8 +1,31 @@
+.movie-card {
+  background: #1e1e1e;
+  padding: 12px;
+  border-radius: 12px;
+  text-align: center;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
 .movie-card img {
   width: 90px;
   height: 135px;
   object-fit: cover;
   border-radius: 8px;
+  flex-shrink: 0;
+  align-self: center;
+}
+
+.movie-card h2 {
+  font-size: 15px;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 42px;
 }
 
 .ratings-container {
@@ -14,4 +37,31 @@
 
 .ratings-container h1 {
   grid-column: 1 / -1;
+}
+
+.ratings-container > p {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+ion-toolbar {
+  --background: #121212;
+  --color: #ffffff;
+}
+
+ion-content {
+  --background: #121212;
+  --color: #ffffff;
+}
+
+.ratings-container h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.ratings-container > p {
+  color: #aaaaaa;
+  font-size: 12px;
 }
