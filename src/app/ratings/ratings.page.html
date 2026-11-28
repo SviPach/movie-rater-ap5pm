@@ -16,8 +16,16 @@
     <h1>My Rated Movies:</h1>
     <p>Movies count: {{ movies.length }}</p>
     @for (movie of movies; track $index) {
-      <div>
-        {{ movie.title }} — {{ movie.rating }}/10
+      <div class="movie-card">
+        <img
+          [src]="'https://image.tmdb.org/t/p/w200' + movie.poster"
+          [alt]="movie.title"
+        />
+
+        <div>
+          <h2>{{ movie.title }}</h2>
+          <p>My Rating: {{ movie.rating }}/10</p>
+        </div>
       </div>
     }
   </div>
