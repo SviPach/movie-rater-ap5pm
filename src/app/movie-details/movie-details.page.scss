@@ -1,6 +1,10 @@
+ion-header {
+  background: rgba(18, 18, 18, 0.85);
+  backdrop-filter: blur(10px);
+}
 
 ion-toolbar {
-  --background: #121212;
+  --background: transparent;
   --color: #ffffff;
 }
 
