@@ -10,13 +10,14 @@ import { IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/angular';
   styleUrls: ['./ratings.page.scss'],
   imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule]
 })
-export class RatingsPage implements OnInit {
+export class RatingsPage {
 
   movies: any[] = [];
 
   constructor(private changeDetector: ChangeDetectorRef) { }
 
-  async ngOnInit() {
+  async ionViewWillEnter() {
+    this.movies = [];
     const keys = await Preferences.keys();
 
     const ratingKeys = keys.keys.filter((key) =>
