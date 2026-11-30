@@ -101,6 +101,9 @@ export class MovieDetailsPage {
       await this.saveHistoryEvent('rated');
     }
 
+    // const check = await Preferences.keys();
+    // console.log('Saved keys:', check.keys);
+
   }
 
   async loadRating() {

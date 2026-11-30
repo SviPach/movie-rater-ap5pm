@@ -63,6 +63,36 @@
       <p>Version 1.0.0</p>
     </div>
 
+    <div class="clear-data-section">
+      <ion-button
+        color="danger"
+        expand="block"
+        fill="outline"
+        (click)="openClearDataAlert()"
+      >
+        Clear App Data
+      </ion-button>
+    </div>
+
   </div>
+
+  <ion-alert
+    [isOpen]="isClearAlertOpen"
+    header="Clear App Data"
+    message="Are you sure you want to delete all your ratings and history?"
+    [buttons]="[
+      {
+        text: 'Cancel',
+        role: 'cancel',
+        handler: () => isClearAlertOpen = false
+      },
+      {
+        text: 'Delete',
+        role: 'destructive',
+        handler: () => clearAppData()
+      }
+    ]"
+    (didDismiss)="isClearAlertOpen = false"
+  ></ion-alert>
 
 </ion-content>
