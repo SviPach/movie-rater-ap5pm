@@ -69,8 +69,9 @@ export class MovieDetailsPage {
 
     const id = Number(this.movieId);
 
-    this.tmdb.getMovieDetails(id).subscribe((response) => {
+    this.tmdb.getMovieDetails(id).subscribe(async (response) => {
       this.movie = response;
+      await this.saveHistoryEvent('opened');
       console.log("Movie details:", this.movie);
       this.changeDetector.detectChanges();
     });
@@ -109,6 +110,29 @@ export class MovieDetailsPage {
     });
 
     this.myRating = 0;
+  }
+
+  async saveHistoryEvent(type: string) {
+    const result = await Preferences.get({
+      key: 'history',
+    });
+
+    const events = result.value
+      ? JSON.parse(result.value)
+      : [];
+
+    events.push({
+      id: this.movie.id,
+      title: this.movie.title,
+      poster: this.movie.poster_path,
+      type: type,
+      date: new Date().toISOString(),
+    });
+
+    await Preferences.set({
+      key: 'history',
+      value: JSON.stringify(events),
+    });
   }
 
 }
