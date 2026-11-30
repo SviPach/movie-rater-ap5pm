@@ -1,6 +1,6 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>history</ion-title>
+    <ion-title>History</ion-title>
   </ion-toolbar>
 </ion-header>
 
@@ -12,23 +12,24 @@
   </ion-header>
 
   <div class="history-container">
-    <h1>Watched Movies</h1>
+
+    <h1>My Event History:</h1>
 
     <p>Events count: {{ events.length }}</p>
 
-      @for (movie of events; track $index) {
-        <div class="movie-card">
-          <img
-            [src]="'https://image.tmdb.org/t/p/w200' + movie.poster"
-            [alt]="movie.title"
-          />
+    @for (movie of events; track $index) {
+      <div class="movie-card">
+        <img
+          [src]="'https://image.tmdb.org/t/p/w200' + movie.poster"
+          [alt]="movie.title"
+        />
 
-          <div class="movie-info">
-            <p>Opened page</p>
-            <p>{{ movie.date | date:'dd.MM.yyyy, HH:mm' }}</p>
-          </div>
+        <div class="movie-info">
+          <p>You opened page</p>
+          <p>{{ movie.date | date:'dd.MM.yyyy, HH:mm' }}</p>
         </div>
-      }
+      </div>
+    }
   </div>
 
 </ion-content>
