@@ -87,6 +87,7 @@ export class MovieDetailsPage {
         poster: this.movie.poster_path,
       }),
     });
+    await this.saveHistoryEvent('rated');
   }
 
   async loadRating() {
@@ -126,6 +127,7 @@ export class MovieDetailsPage {
       title: this.movie.title,
       poster: this.movie.poster_path,
       type: type,
+      rating: type === 'rated' ? this.myRating : null,
       date: new Date().toISOString(),
     });
 

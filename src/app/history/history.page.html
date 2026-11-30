@@ -25,7 +25,13 @@
         />
 
         <div class="movie-info">
-          <p>You opened page</p>
+          @if (movie.type === 'opened') {
+            <p>You opened page</p>
+          }
+
+          @if (movie.type === 'rated') {
+            <p>You rated: {{ movie.rating }}/10</p>
+          }
           <p>{{ movie.date | date:'dd.MM.yyyy, HH:mm' }}</p>
         </div>
       </div>
