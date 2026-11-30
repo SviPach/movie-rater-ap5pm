@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, ChangeDetectorRef } from '@angular/core';
+import { Preferences } from '@capacitor/preferences';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/angular';
@@ -9,11 +10,62 @@ import { IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/angular';
   styleUrls: ['./stats.page.scss'],
   imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule]
 })
-export class StatsPage implements OnInit {
+export class StatsPage {
 
-  constructor() { }
+  ratedMoviesCount = 0;
+  averageRating = 0;
+  highestRating = 0;
+  lowestRating = 10;
 
-  ngOnInit() {
+  constructor(private changeDetector: ChangeDetectorRef) {  }
+
+  async ionViewWillEnter() {
+    const result = await Preferences.keys();
+
+    const ratingKeys = result.keys.filter((key) =>
+      key.startsWith('rating_'),
+    );
+
+    let totalRating = 0;
+    let highestRating = 0;
+    let lowestRating = 10;
+
+    for (const key of ratingKeys) {
+      const result = await Preferences.get({ key });
+
+      if (result.value) {
+        const savedData = JSON.parse(result.value);
+
+        totalRating += savedData.rating;
+
+        if (savedData.rating > highestRating) {
+          highestRating = savedData.rating;
+        }
+
+        if (savedData.rating < lowestRating) {
+          lowestRating = savedData.rating;
+        }
+      }
+    }
+
+    this.ratedMoviesCount = ratingKeys.length;
+
+    this.averageRating =
+      this.ratedMoviesCount > 0
+        ? totalRating / this.ratedMoviesCount
+        : 0;
+
+    this.highestRating =
+      this.ratedMoviesCount > 0
+        ? highestRating
+        : 0;
+
+    this.lowestRating =
+      this.ratedMoviesCount > 0
+        ? lowestRating
+        : 0;
+
+    this.changeDetector.detectChanges();
   }
 
 }

@@ -1,13 +1,33 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>stats</ion-title>
+    <ion-title>Stats</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">stats</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <div class="stats-container">
+
+    <h1>My Statistics</h1>
+
+    <div class="stats-card">
+      <h2>Rated Movies</h2>
+      <strong>{{ ratedMoviesCount }}</strong>
+    </div>
+
+    <div class="stats-card">
+      <h2>Average Rating</h2>
+      <strong>{{ averageRating | number:'1.1-1' }} / 10</strong>
+    </div>
+
+    <div class="stats-card">
+      <h2>Highest Rating</h2>
+      <strong>{{ highestRating }} / 10</strong>
+    </div>
+
+    <div class="stats-card">
+      <h2>Lowest Rating</h2>
+      <strong>{{ lowestRating }} / 10</strong>
+    </div>
+
+  </div>
 </ion-content>
