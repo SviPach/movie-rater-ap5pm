@@ -98,10 +98,14 @@ ion-content {
 .top-movie-info strong {
   color: #ffffff;
   font-size: 14px;
+  flex: 1;
+  min-width: 0;
 }
 
 .top-movie-info span {
   color: #f5c518;
+  white-space: nowrap;
+  flex-shrink: 0;
   font-size: 16px;
   font-weight: 600;
 }
@@ -129,4 +133,45 @@ ion-content {
   color: #aaaaaa;
   font-size: 14px;
   margin: 8px 0;
+}
+
+.lowest-movie-card {
+  background: #1e1e1e;
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 20px;
+}
+
+.lowest-movie-card h2 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #f5c518;
+  margin: 0 0 18px;
+}
+
+.lowest-movie-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.lowest-movie-info strong {
+  color: #ffffff;
+  font-size: 14px;
+  flex: 1;
+  min-width: 0;
+}
+
+.lowest-movie-info span {
+  color: #f5c518;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.lowest-movie-card p {
+  color: #aaaaaa;
+  font-size: 14px;
 }
