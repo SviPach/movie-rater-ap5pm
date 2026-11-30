@@ -54,6 +54,7 @@
           @if (movie.type === 'removed') {
             <p>Rating removed</p>
           }
+          <p class="movie-title">{{ movie.title }}</p>
           <p>{{ movie.date | date:'dd.MM.yyyy, HH:mm' }}</p>
         </div>
       </div>
