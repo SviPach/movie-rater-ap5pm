@@ -51,17 +51,28 @@ export class HomePage {
   }
   searchTerm = '';
 
-  movies: Movie[] = [];
-
-  get filteredMovies(): Movie[] {
-    const query = this.searchTerm.trim().toLowerCase();
+  searchMovies() {
+    const query = this.searchTerm.trim();
 
     if (!query) {
+      this.searchResults = [];
+      return;
+    }
+
+    this.tmdb.searchMovies(query).subscribe((response: any) => {
+      this.searchResults = response.results;
+      this.changeDetector.detectChanges();
+    });
+  }
+
+  movies: Movie[] = [];
+  searchResults: Movie[] = [];
+
+  get filteredMovies(): Movie[] {
+    if (!this.searchTerm.trim()) {
       return this.movies;
     }
 
-    return this.movies.filter((movie) =>
-      movie.title.toLowerCase().includes(query),
-    );
+    return this.searchResults;
   }
 }

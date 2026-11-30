@@ -28,4 +28,12 @@ export class Tmdb {
             },
         });
     }
+
+    searchMovies(query: string) {
+        return this.http.get(`${this.apiUrl}/search/movie?query=${encodeURIComponent(query)}`, {
+            headers: {
+            Authorization: `Bearer ${this.apiToken}`,
+            },
+        });
+    }
 }
