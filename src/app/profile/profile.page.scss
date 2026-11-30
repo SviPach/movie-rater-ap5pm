@@ -1,0 +1,132 @@
+ion-header {
+  background: rgba(18, 18, 18, 0.85);
+  backdrop-filter: blur(10px);
+}
+
+ion-toolbar {
+  --background: transparent;
+  --color: #ffffff;
+}
+
+ion-content {
+  --background: #121212;
+  --color: #ffffff;
+}
+
+.profile-container {
+  padding: 20px;
+  color: #ffffff;
+}
+
+.profile-header {
+  text-align: center;
+  margin-top: 30px;
+  margin-bottom: 30px;
+}
+
+.profile-header h1 {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #f5c518;
+}
+
+.profile-header p {
+  font-size: 14px;
+  color: #aaaaaa;
+  margin: 0;
+}
+
+.activity-card {
+  background: #1e1e1e;
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 20px;
+}
+
+.activity-card h2 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #f5c518;
+  margin: 0 0 18px;
+}
+
+.activity-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #333333;
+}
+
+.activity-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.activity-item span {
+  color: #aaaaaa;
+  font-size: 14px;
+}
+
+.activity-item strong {
+  color: #ffffff;
+  font-size: 16px;
+}
+
+.top-movie-card {
+  background: #1e1e1e;
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 20px;
+}
+
+.top-movie-card h2 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #f5c518;
+  margin: 0 0 18px;
+}
+
+.top-movie-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.top-movie-info strong {
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.top-movie-info span {
+  color: #f5c518;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.top-movie-card p {
+  color: #aaaaaa;
+  font-size: 14px;
+}
+
+.about-card {
+  background: #1e1e1e;
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 20px;
+}
+
+.about-card h2 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #f5c518;
+  margin: 0 0 14px;
+}
+
+.about-card p {
+  color: #aaaaaa;
+  font-size: 14px;
+  margin: 8px 0;
+}
