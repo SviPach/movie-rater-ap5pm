@@ -33,6 +33,12 @@
             <p>Rated: {{ movie.rating }}/10</p>
           }
 
+          @if (movie.type === 'changed') {
+            <p>
+              Rating changed: {{ movie.previousRating }}/10 -> {{ movie.rating }}/10
+            </p>
+          }
+
           @if (movie.type === 'removed') {
             <p>Rating removed</p>
           }

@@ -78,6 +78,10 @@ export class MovieDetailsPage {
   }
 
   async saveRating() {
+    const previousRating = await Preferences.get({
+      key: `rating_${this.movieId}`,
+    });
+
     await Preferences.set({
       key: `rating_${this.movieId}`,
       value: JSON.stringify({
@@ -87,7 +91,16 @@ export class MovieDetailsPage {
         poster: this.movie.poster_path,
       }),
     });
-    await this.saveHistoryEvent('rated');
+
+    if (previousRating.value) {
+      await this.saveHistoryEvent(
+        'changed',
+        JSON.parse(previousRating.value!).rating,
+      );
+    } else {
+      await this.saveHistoryEvent('rated');
+    }
+
   }
 
   async loadRating() {
@@ -114,7 +127,7 @@ export class MovieDetailsPage {
     this.myRating = 0;
   }
 
-  async saveHistoryEvent(type: string) {
+  async saveHistoryEvent(type: string, previousRating: number | null = null) {
     const result = await Preferences.get({
       key: 'history',
     });
@@ -128,7 +141,8 @@ export class MovieDetailsPage {
       title: this.movie.title,
       poster: this.movie.poster_path,
       type: type,
-      rating: type === 'rated' ? this.myRating : null,
+      rating: type === 'rated' || type === 'changed' ? this.myRating : null,
+      previousRating: previousRating,
       date: new Date().toISOString(),
     });
 
