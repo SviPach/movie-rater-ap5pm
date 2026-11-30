@@ -12,12 +12,15 @@ import { IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/angular';
 })
 export class StatsPage {
 
-  ratingDistribution: number[] = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
-
   ratedMoviesCount = 0;
   averageRating = 0;
   highestRating = 0;
   lowestRating = 10;
+
+  ratingDistribution: number[] = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+
+  topMovies: any[] = [];
+
 
   constructor(private changeDetector: ChangeDetectorRef) {  }
 
@@ -29,11 +32,14 @@ export class StatsPage {
       key.startsWith('rating_'),
     );
 
-    this.ratingDistribution = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
-
     let totalRating = 0;
     let highestRating = 0;
     let lowestRating = 10;
+
+    this.ratingDistribution = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+
+    this.topMovies = [];
+
 
     for (const key of ratingKeys) {
       const result = await Preferences.get({ key });
@@ -42,6 +48,13 @@ export class StatsPage {
         const savedData = JSON.parse(result.value);
 
         totalRating += savedData.rating;
+
+        this.topMovies.push({
+          id: savedData.id,
+          title: savedData.title,
+          rating: savedData.rating,
+          poster: savedData.poster,
+        });
 
         this.ratingDistribution[savedData.rating - 1]++;
 
@@ -54,6 +67,10 @@ export class StatsPage {
         }
       }
     }
+
+    this.topMovies.sort((a, b) => b.rating - a.rating);
+
+    this.topMovies = this.topMovies.slice(0, 5);
 
     this.ratedMoviesCount = ratingKeys.length;
 

@@ -12,7 +12,7 @@
   </ion-header>
 
   <div class="stats-container">
-    
+
     <div class="stats-card">
       <h2>Rated Movies</h2>
       <strong>{{ ratedMoviesCount }}</strong>
@@ -49,6 +49,21 @@
 
           <span>{{ count }}</span>
         </div>
+      }
+    </div>
+
+    <div class="stats-card">
+      <h2>Top 5 Movies</h2>
+
+      @if (topMovies.length > 0) {
+        @for (movie of topMovies; track movie.id) {
+          <div class="top-movie-row">
+            <span>{{ movie.title }}</span>
+            <strong>{{ movie.rating }}/10</strong>
+          </div>
+        }
+      } @else {
+        <p>No rated movies yet</p>
       }
     </div>
 

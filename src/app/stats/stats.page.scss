@@ -80,3 +80,25 @@ ion-content {
   background: #f5c518;
   border-radius: 10px;
 }
+
+.top-movie-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #333333;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.top-movie-row:last-child {
+  border-bottom: none;
+}
+
+.top-movie-row strong {
+  color: #f5c518;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
