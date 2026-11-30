@@ -16,6 +16,8 @@ export class ProfilePage {
   averageRating = 0;
   topMovieTitle = '';
   topMovieRating = 0;
+  lowestMovieTitle = '';
+  lowestMovieRating = 10;
 
   constructor() { }
 
@@ -29,6 +31,7 @@ export class ProfilePage {
 
     let totalRating = 0;
     let highestRating = 0;
+    let lowestRating = 10;
 
     for (const key of ratingKeys) {
       const result = await Preferences.get({ key });
@@ -36,11 +39,19 @@ export class ProfilePage {
       if (result.value) {
         const savedData = JSON.parse(result.value);
         totalRating += savedData.rating;
+
         if (savedData.rating > highestRating) {
           highestRating = savedData.rating;
           this.topMovieTitle = savedData.title;
           this.topMovieRating = savedData.rating;
         }
+
+        if (savedData.rating < lowestRating) {
+          lowestRating = savedData.rating;
+          this.lowestMovieTitle = savedData.title;
+          this.lowestMovieRating = savedData.rating;
+        }
+
       }
     }
 

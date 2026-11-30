@@ -44,6 +44,19 @@
       }
     </div>
 
+    <div class="lowest-movie-card">
+      <h2>Lowest Rated Movie</h2>
+
+      @if (lowestMovieTitle) {
+        <div class="lowest-movie-info">
+          <strong>{{ lowestMovieTitle }}</strong>
+          <span>{{ lowestMovieRating }} / 10</span>
+        </div>
+      } @else {
+        <p>No rated movies yet</p>
+      }
+    </div>
+
     <div class="about-card">
       <h2>About</h2>
       <p>MovieRater — your personal movie diary.</p>
