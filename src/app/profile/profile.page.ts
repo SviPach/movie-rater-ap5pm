@@ -1,6 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Preferences } from '@capacitor/preferences';
 import { IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/angular';
 
 @Component({
@@ -9,11 +10,47 @@ import { IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/angular';
   styleUrls: ['./profile.page.scss'],
   imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule]
 })
-export class ProfilePage implements OnInit {
+export class ProfilePage {
+
+  ratedMoviesCount = 0;
+  averageRating = 0;
+  topMovieTitle = '';
+  topMovieRating = 0;
 
   constructor() { }
 
-  ngOnInit() {
+  async ionViewWillEnter() {
+
+    const result = await Preferences.keys();
+
+    const ratingKeys = result.keys.filter((key) =>
+      key.startsWith('rating_'),
+    );
+
+    let totalRating = 0;
+    let highestRating = 0;
+
+    for (const key of ratingKeys) {
+      const result = await Preferences.get({ key });
+
+      if (result.value) {
+        const savedData = JSON.parse(result.value);
+        totalRating += savedData.rating;
+        if (savedData.rating > highestRating) {
+          highestRating = savedData.rating;
+          this.topMovieTitle = savedData.title;
+          this.topMovieRating = savedData.rating;
+        }
+      }
+    }
+
+    this.ratedMoviesCount = ratingKeys.length;
+
+    this.averageRating = this.ratedMoviesCount > 0 ? totalRating / this.ratedMoviesCount : 0;
+
+    // console.log('Rated movies:', this.ratedMoviesCount);
+    // console.log('Average rating:', this.averageRating);
+
   }
 
 }

@@ -1,13 +1,55 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>profile</ion-title>
+    <ion-title>My Profile</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
   <ion-header collapse="condense">
     <ion-toolbar>
-      <ion-title size="large">profile</ion-title>
+      <ion-title size="large">My Profile</ion-title>
     </ion-toolbar>
   </ion-header>
+
+  <div class="profile-container">
+    <div class="profile-header">
+      <h1>MovieRater</h1>
+      <p>Your personal movie diary</p>
+    </div>
+
+    <div class="activity-card">
+      <h2>My Activity</h2>
+
+      <div class="activity-item">
+        <span>Rated Movies: </span>
+        <strong>{{ ratedMoviesCount }}</strong>
+      </div>
+
+      <div class="activity-item">
+        <span>Average Rating: </span>
+        <strong>{{ averageRating | number:'1.1-1' }} / 10</strong>
+      </div>
+    </div>
+
+    <div class="top-movie-card">
+      <h2>Top Rated Movie</h2>
+
+      @if (topMovieTitle) {
+        <div class="top-movie-info">
+          <strong>{{ topMovieTitle }}</strong>
+          <span>{{ topMovieRating }} / 10</span>
+        </div>
+      } @else {
+        <p>No rated movies yet.</p>
+      }
+    </div>
+
+    <div class="about-card">
+      <h2>About</h2>
+      <p>MovieRater — your personal movie diary.</p>
+      <p>Version 1.0.0</p>
+    </div>
+
+  </div>
+
 </ion-content>
