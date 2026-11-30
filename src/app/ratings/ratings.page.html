@@ -13,8 +13,11 @@
   </ion-header>
 
   <div class="ratings-container">
+
     <h1>My Rated Movies:</h1>
+
     <p>Movies count: {{ movies.length }}</p>
+    
     @for (movie of movies; track $index) {
       <div
         class="movie-card"
