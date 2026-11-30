@@ -42,3 +42,41 @@ ion-content {
   color: #ffffff;
   font-size: 24px;
 }
+
+.stats-card p {
+  color: #aaaaaa;
+  font-size: 14px;
+  margin: 8px 0;
+}
+
+.rating-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+  color: #aaaaaa;
+  font-size: 13px;
+}
+
+.rating-row > span:first-child {
+  width: 15px;
+}
+
+.rating-row > span:last-child {
+  width: 20px;
+  text-align: right;
+}
+
+.rating-bar {
+  flex: 1;
+  height: 8px;
+  background: #333333;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.rating-fill {
+  height: 100%;
+  background: #f5c518;
+  border-radius: 10px;
+}

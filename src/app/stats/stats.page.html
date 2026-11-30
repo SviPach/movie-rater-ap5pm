@@ -29,5 +29,24 @@
       <strong>{{ lowestRating }} / 10</strong>
     </div>
 
+    <div class="stats-card">
+      <h2>Rating Distribution</h2>
+
+      @for (count of ratingDistribution; track $index) {
+        <div class="rating-row">
+          <span>{{ $index + 1 }}</span>
+
+          <div class="rating-bar">
+            <div
+              class="rating-fill"
+              [style.width.%]="ratedMoviesCount > 0 ? (count / ratedMoviesCount) * 100 : 0"
+            ></div>
+          </div>
+
+          <span>{{ count }}</span>
+        </div>
+      }
+    </div>
+
   </div>
 </ion-content>

@@ -12,6 +12,8 @@ import { IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/angular';
 })
 export class StatsPage {
 
+  ratingDistribution: number[] = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+
   ratedMoviesCount = 0;
   averageRating = 0;
   highestRating = 0;
@@ -20,11 +22,14 @@ export class StatsPage {
   constructor(private changeDetector: ChangeDetectorRef) {  }
 
   async ionViewWillEnter() {
+
     const result = await Preferences.keys();
 
     const ratingKeys = result.keys.filter((key) =>
       key.startsWith('rating_'),
     );
+
+    this.ratingDistribution = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 
     let totalRating = 0;
     let highestRating = 0;
@@ -37,6 +42,8 @@ export class StatsPage {
         const savedData = JSON.parse(result.value);
 
         totalRating += savedData.rating;
+
+        this.ratingDistribution[savedData.rating - 1]++;
 
         if (savedData.rating > highestRating) {
           highestRating = savedData.rating;
