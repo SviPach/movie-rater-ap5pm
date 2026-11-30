@@ -13,10 +13,16 @@
 <ion-content [fullscreen]="true">
   <!-- <p>Back destination: {{ fromPage }}</p> -->
   @if (movie) {
-    <img
-      [src]="'https://image.tmdb.org/t/p/w500' + movie.poster_path"
-      [alt]="movie.title"
-    />
+    @if (movie.poster_path) {
+      <img
+        [src]="'https://image.tmdb.org/t/p/w500' + movie.poster_path"
+        [alt]="movie.title"
+      />
+    } @else {
+      <div class="no-poster">
+        <span>No poster available</span>
+      </div>
+    }
 
     <h1>{{ movie.title }}</h1>
     <p>{{ movie.release_date }}</p>

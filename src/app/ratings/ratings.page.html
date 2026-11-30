@@ -24,10 +24,16 @@
         [routerLink]="['/tabs/movie', movie.id]"
         [queryParams]="{ from: 'ratings' }"
       >
-        <img
-          [src]="'https://image.tmdb.org/t/p/w200' + movie.poster"
-          [alt]="movie.title"
-        />
+        @if (movie.poster) {
+          <img
+            [src]="'https://image.tmdb.org/t/p/w200' + movie.poster"
+            [alt]="movie.title"
+          />
+        } @else {
+          <div class="no-poster">
+            <span>No poster</span>
+          </div>
+        }
 
         <div>
           <h2>{{ movie.title }}</h2>

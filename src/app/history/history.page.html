@@ -19,12 +19,22 @@
 
     @for (movie of events; track $index) {
       <div class="movie-card">
-        <img
-          [src]="'https://image.tmdb.org/t/p/w200' + movie.poster"
-          [alt]="movie.title"
-          [routerLink]="['/tabs/movie', movie.id]"
-          [queryParams]="{ from: 'history' }"
-        />
+        @if (movie.poster) {
+          <img
+            [src]="'https://image.tmdb.org/t/p/w200' + movie.poster"
+            [alt]="movie.title"
+            [routerLink]="['/tabs/movie', movie.id]"
+            [queryParams]="{ from: 'history' }"
+          />
+        } @else {
+          <div
+            class="no-poster"
+            [routerLink]="['/tabs/movie', movie.id]"
+            [queryParams]="{ from: 'history' }"
+          >
+            <span>No poster</span>
+          </div>
+        }
 
         <div class="movie-info">
           @if (movie.type === 'opened') {
