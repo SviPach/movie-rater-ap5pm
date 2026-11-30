@@ -110,6 +110,7 @@ export class MovieDetailsPage {
       key: `rating_${this.movieId}`,
     });
 
+    await this.saveHistoryEvent('removed');
     this.myRating = 0;
   }
 
