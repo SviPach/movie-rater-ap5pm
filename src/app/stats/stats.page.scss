@@ -1,0 +1,44 @@
+ion-header {
+  background: rgba(18, 18, 18, 0.85);
+  backdrop-filter: blur(10px);
+}
+
+ion-toolbar {
+  --background: transparent;
+  --color: #ffffff;
+}
+
+ion-content {
+  --background: #121212;
+  --color: #ffffff;
+}
+
+.stats-container {
+  padding: 20px;
+  color: #ffffff;
+}
+
+.stats-container h1 {
+  margin: 0 0 20px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.stats-card {
+  background: #1e1e1e;
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.stats-card h2 {
+  color: #f5c518;
+  font-size: 16px;
+  margin: 0 0 12px;
+}
+
+.stats-card strong {
+  color: #ffffff;
+  font-size: 24px;
+}
