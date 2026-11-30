@@ -36,6 +36,7 @@
             class="movie-poster"
             [src]="'https://image.tmdb.org/t/p/w500' + movie.poster_path"
             [alt]="movie.title + ' poster'"
+            loading="lazy"
           />
         } @else {
           <div class="movie-poster no-poster">
