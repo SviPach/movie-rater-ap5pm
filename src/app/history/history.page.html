@@ -22,6 +22,8 @@
         <img
           [src]="'https://image.tmdb.org/t/p/w200' + movie.poster"
           [alt]="movie.title"
+          [routerLink]="['/tabs/movie', movie.id]"
+          [queryParams]="{ from: 'history' }"
         />
 
         <div class="movie-info">
