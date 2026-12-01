@@ -120,3 +120,17 @@ p {
   font-size: 14px;
   text-align: center;
 }
+
+.watchlist-action {
+  margin: 20px 16px;
+}
+
+.watchlist-action ion-button {
+  --border-color: #f5c518;
+  --color: #f5c518;
+  --background: transparent;
+  --background-activated: rgba(245, 197, 24, 0.15);
+  --background-focused: transparent;
+  --background-hover: rgba(245, 197, 24, 0.08);
+  --border-radius: 10px;
+}
