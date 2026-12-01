@@ -8,6 +8,7 @@ import {
   IonHeader,
   IonTitle,
   IonToolbar,
+  IonIcon,
 } from '@ionic/angular';
 
 @Component({
@@ -22,6 +23,7 @@ import {
     CommonModule,
     FormsModule,
     RouterLink,
+    IonIcon,
   ],
 })
 export class WatchlistPage {

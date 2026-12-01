@@ -21,10 +21,17 @@
           [queryParams]="{ from: 'watchlist' }"
         >
           @if (movie.poster) {
-            <img
-              [src]="'https://image.tmdb.org/t/p/w200' + movie.poster"
-              [alt]="movie.title"
-            />
+            <div class="poster-wrapper">
+              <img
+                [src]="'https://image.tmdb.org/t/p/w200' + movie.poster"
+                [alt]="movie.title"
+              />
+
+              <ion-icon
+                name="bookmark-outline"
+                class="watchlist-icon"
+              ></ion-icon>
+            </div>
           } @else {
             <div class="no-poster">
               <span>No poster</span>

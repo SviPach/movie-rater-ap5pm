@@ -66,3 +66,31 @@ ion-content {
   font-size: 16px;
   margin: 0;
 }
+
+.poster-wrapper {
+  position: relative;
+  width: 90px;
+  height: 135px;
+  min-width: 90px;
+  flex: 0 0 90px;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.poster-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.watchlist-icon {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  font-size: 22px;
+  color: #f5c518;
+  background: rgba(18, 18, 18, 0.8);
+  border-radius: 4px;
+  padding: 3px;
+}
