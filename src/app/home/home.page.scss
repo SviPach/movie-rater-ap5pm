@@ -119,3 +119,20 @@ ion-content {
   background: #1e1e1e;
   color: #888888;
 }
+
+.poster-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.watchlist-icon {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 22px;
+  color: #f5c518;
+  background: rgba(18, 18, 18, 0.8);
+  border-radius: 4px;
+  padding: 3px;
+  z-index: 2;
+}

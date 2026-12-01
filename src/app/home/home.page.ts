@@ -3,12 +3,16 @@ import { Tmdb } from '../services/tmdb';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { Preferences } from '@capacitor/preferences';
+import { addIcons } from 'ionicons';
+import { bookmark } from 'ionicons/icons';
 import {
   IonContent,
   IonHeader,
   IonTitle,
   IonToolbar,
   IonSearchbar,
+  IonIcon,
 } from '@ionic/angular';
 
 interface Movie {
@@ -32,9 +36,15 @@ interface Movie {
     IonTitle,
     IonToolbar,
     IonSearchbar,
+    IonIcon,
   ],
 })
 export class HomePage {
+
+  watchlistIds: number[] = [];
+
+  searchTerm = '';
+
   constructor(
     private tmdb: Tmdb,
     private changeDetector: ChangeDetectorRef,
@@ -47,9 +57,17 @@ export class HomePage {
       // console.log('Movies count:', this.movies.length);
       // console.log('Search term:', this.searchTerm);
       // console.log('Filtered movies:', this.filteredMovies);
+
+      addIcons({
+        bookmark,
+      });
+
     });
   }
-  searchTerm = '';
+  
+  async ionViewWillEnter() {
+    await this.loadWatchlistIds();
+  }
 
   searchMovies() {
     const query = this.searchTerm.trim();
@@ -75,4 +93,19 @@ export class HomePage {
 
     return this.searchResults;
   }
+
+  async loadWatchlistIds() {
+    const result = await Preferences.get({
+      key: 'watchlist',
+    });
+
+    const movies = result.value
+      ? JSON.parse(result.value)
+      : [];
+
+    this.watchlistIds = movies.map((movie: any) => movie.id);
+
+    this.changeDetector.detectChanges();
+  }
+
 }
