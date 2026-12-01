@@ -1,0 +1,68 @@
+ion-header {
+  background: rgba(18, 18, 18, 0.85);
+  backdrop-filter: blur(10px);
+}
+
+ion-toolbar {
+  --background: transparent;
+  --color: #ffffff;
+}
+
+ion-content {
+  --background: #121212;
+  --color: #ffffff;
+}
+
+.watchlist-container {
+  padding: 20px;
+}
+
+.watchlist-container h1 {
+  margin: 0 0 20px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.watchlist-container > p {
+  color: #aaaaaa;
+  font-size: 14px;
+}
+
+.movie-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #1e1e1e;
+  padding: 12px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+}
+
+.movie-card img,
+.no-poster {
+  width: 90px;
+  height: 135px;
+  flex-shrink: 0;
+  border-radius: 6px;
+}
+
+.movie-card img {
+  object-fit: cover;
+}
+
+.no-poster {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #2a2a2a;
+  color: #888888;
+  font-size: 12px;
+  text-align: center;
+}
+
+.movie-info h2 {
+  color: #ffffff;
+  font-size: 16px;
+  margin: 0;
+}

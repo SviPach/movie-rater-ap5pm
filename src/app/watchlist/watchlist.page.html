@@ -1,13 +1,43 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>watchlist</ion-title>
+    <ion-title>Watchlist</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
   <ion-header collapse="condense">
     <ion-toolbar>
-      <ion-title size="large">watchlist</ion-title>
+      <ion-title size="large">Movies to Watch</ion-title>
     </ion-toolbar>
   </ion-header>
+
+  <div class="watchlist-container">
+
+    @if (movies.length > 0) {
+      @for (movie of movies; track movie.id) {
+        <div
+          class="movie-card"
+          [routerLink]="['/tabs/movie', movie.id]"
+          [queryParams]="{ from: 'watchlist' }"
+        >
+          @if (movie.poster) {
+            <img
+              [src]="'https://image.tmdb.org/t/p/w200' + movie.poster"
+              [alt]="movie.title"
+            />
+          } @else {
+            <div class="no-poster">
+              <span>No poster</span>
+            </div>
+          }
+
+          <div class="movie-info">
+            <h2>{{ movie.title }}</h2>
+          </div>
+        </div>
+      }
+    } @else {
+      <p>Your watchlist is empty.</p>
+    }
+  </div>
 </ion-content>

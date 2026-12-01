@@ -37,6 +37,20 @@
       TMDB Rating: {{ movie.vote_average | number:'1.1-1' }} / 10
     </p>
 
+    <div class="watchlist-action">
+      <ion-button
+        expand="block"
+        fill="outline"
+        (click)="toggleWatchlist()"
+      >
+        @if (isInWatchlist) {
+          Remove from Watchlist
+        } @else {
+          Add to Watchlist
+        }
+      </ion-button>
+    </div>
+
     <div class="my-rating">
       <h2>My Rating</h2>
 

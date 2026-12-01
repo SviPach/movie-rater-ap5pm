@@ -52,6 +52,8 @@ export class MovieDetailsPage {
 
   fromPage = 'home';
 
+  isInWatchlist = false;
+
   constructor(
     private route: ActivatedRoute,
     private tmdb: Tmdb,
@@ -71,6 +73,7 @@ export class MovieDetailsPage {
 
     this.tmdb.getMovieDetails(id).subscribe(async (response) => {
       this.movie = response;
+      await this.loadWatchlist();
       await this.saveHistoryEvent('opened');
       console.log("Movie details:", this.movie);
       this.changeDetector.detectChanges();
@@ -114,10 +117,7 @@ export class MovieDetailsPage {
     if (result.value) {
       const savedData = JSON.parse(result.value);
 
-      this.myRating =
-        typeof savedData === 'number'
-          ? savedData
-          : savedData.rating;
+      this.myRating = typeof savedData === 'number' ? savedData : savedData.rating;
     }
   }
 
@@ -153,6 +153,51 @@ export class MovieDetailsPage {
       key: 'history',
       value: JSON.stringify(events),
     });
+  }
+
+  async loadWatchlist() {
+    const result = await Preferences.get({
+      key: 'watchlist',
+    });
+
+    const movies = result.value ? JSON.parse(result.value) : [];
+
+    this.isInWatchlist = movies.some(
+      (movie: any) => movie.id === Number(this.movieId),
+    );
+
+    this.changeDetector.detectChanges();
+  }
+
+  async toggleWatchlist() {
+    const result = await Preferences.get({
+      key: 'watchlist',
+    });
+
+    let movies = result.value
+      ? JSON.parse(result.value)
+      : [];
+
+    if (this.isInWatchlist) {
+      movies = movies.filter(
+        (movie: any) => movie.id !== this.movie.id,
+      );
+    } else {
+      movies.push({
+        id: this.movie.id,
+        title: this.movie.title,
+        poster: this.movie.poster_path,
+      });
+    }
+
+    await Preferences.set({
+      key: 'watchlist',
+      value: JSON.stringify(movies),
+    });
+
+    this.isInWatchlist = !this.isInWatchlist;
+
+    this.changeDetector.detectChanges();
   }
 
 }

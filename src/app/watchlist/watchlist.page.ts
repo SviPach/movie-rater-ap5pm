@@ -1,19 +1,46 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/angular';
+import { RouterLink } from '@angular/router';
+import { Preferences } from '@capacitor/preferences';
+import {
+  IonContent,
+  IonHeader,
+  IonTitle,
+  IonToolbar,
+} from '@ionic/angular';
 
 @Component({
   selector: 'app-watchlist',
   templateUrl: './watchlist.page.html',
   styleUrls: ['./watchlist.page.scss'],
-  imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule]
+  imports: [
+    IonContent,
+    IonHeader,
+    IonTitle,
+    IonToolbar,
+    CommonModule,
+    FormsModule,
+    RouterLink,
+  ],
 })
-export class WatchlistPage implements OnInit {
+export class WatchlistPage {
+  movies: any[] = [];
 
-  constructor() { }
+  constructor(private changeDetector: ChangeDetectorRef) {}
 
-  ngOnInit() {
+  async ionViewWillEnter() {
+    const result = await Preferences.get({
+      key: 'watchlist',
+    });
+
+    if (result.value) {
+      this.movies = JSON.parse(result.value);
+    } else {
+      this.movies = [];
+    }
+
+    this.changeDetector.detectChanges();
   }
 
 }
