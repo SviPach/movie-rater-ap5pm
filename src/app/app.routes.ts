@@ -28,5 +28,9 @@ export const routes: Routes = [
     path: 'movie-details',
     loadComponent: () => import('./movie-details/movie-details.page').then( m => m.MovieDetailsPage)
   },
+  {
+    path: 'watchlist',
+    loadComponent: () => import('./watchlist/watchlist.page').then( m => m.WatchlistPage)
+  },
 
 ];

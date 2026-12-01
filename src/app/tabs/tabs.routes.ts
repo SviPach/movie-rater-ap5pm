@@ -32,6 +32,11 @@ export const routes: Routes = [
           import('../profile/profile.page').then((m) => m.ProfilePage),
       },
       {
+        path: 'watchlist',
+        loadComponent: () =>
+          import('../watchlist/watchlist.page').then((m) => m.WatchlistPage),
+      },
+      {
         path: '',
         redirectTo: '/tabs/home',
         pathMatch: 'full',

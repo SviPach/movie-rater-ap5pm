@@ -7,7 +7,7 @@ import {
   IonTabButton,
   IonTabs,
 } from '@ionic/angular';
-import { addIcons } from 'ionicons';
+import { addIcons, bookmarkOutline } from 'ionicons';
 import {
   homeOutline,
   personOutline,
@@ -32,6 +32,7 @@ export class TabsPage {
       starOutline,
       statsChartOutline,
       timeOutline,
+      bookmarkOutline
     });
   }
 }
