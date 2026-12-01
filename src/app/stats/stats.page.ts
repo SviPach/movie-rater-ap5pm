@@ -15,7 +15,9 @@ export class StatsPage {
   ratedMoviesCount = 0;
   averageRating = 0;
   highestRating = 0;
+  highestRatedMovieTitle = '';
   lowestRating = 10;
+  lowestRatedMovieTitle = '';
 
   ratingDistribution: number[] = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 
@@ -60,10 +62,12 @@ export class StatsPage {
 
         if (savedData.rating > highestRating) {
           highestRating = savedData.rating;
+          this.highestRatedMovieTitle = savedData.title;
         }
 
         if (savedData.rating < lowestRating) {
           lowestRating = savedData.rating;
+          this.lowestRatedMovieTitle = savedData.title;
         }
       }
     }

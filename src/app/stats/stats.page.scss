@@ -102,3 +102,22 @@ ion-content {
   font-size: 16px;
   font-weight: 600;
 }
+
+.rating-movie-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.rating-movie-row strong {
+  color: #ffffff;
+  font-size: 24px;
+  white-space: nowrap;
+}
+
+.rating-movie-row span {
+  color: #aaaaaa;
+  font-size: 14px;
+  text-align: right;
+}

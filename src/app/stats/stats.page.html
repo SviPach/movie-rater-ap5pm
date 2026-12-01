@@ -25,12 +25,28 @@
 
     <div class="stats-card">
       <h2>Highest Rating</h2>
-      <strong>{{ highestRating }} / 10</strong>
+
+      @if (highestRatedMovieTitle) {
+        <div class="rating-movie-row">
+          <strong>{{ highestRating }} / 10</strong>
+          <span>{{ highestRatedMovieTitle }}</span>
+        </div>
+      } @else {
+        <strong>0 / 10</strong>
+      }
     </div>
 
     <div class="stats-card">
       <h2>Lowest Rating</h2>
-      <strong>{{ lowestRating }} / 10</strong>
+
+      @if (lowestRatedMovieTitle) {
+        <div class="rating-movie-row">
+          <strong>{{ lowestRating }} / 10</strong>
+          <span>{{ lowestRatedMovieTitle }}</span>
+        </div>
+      } @else {
+        <strong>0 / 10</strong>
+      }
     </div>
 
     <div class="stats-card">
