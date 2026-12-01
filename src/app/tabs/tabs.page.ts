@@ -7,13 +7,14 @@ import {
   IonTabButton,
   IonTabs,
 } from '@ionic/angular';
-import { addIcons, bookmarkOutline } from 'ionicons';
+import { addIcons } from 'ionicons';
 import {
   homeOutline,
   personOutline,
   starOutline,
   statsChartOutline,
   timeOutline,
+  bookmarkOutline,
 } from 'ionicons/icons';
 
 @Component({
