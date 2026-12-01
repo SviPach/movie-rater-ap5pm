@@ -94,3 +94,10 @@ ion-content {
   border-radius: 4px;
   padding: 3px;
 }
+
+.movie-info {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}

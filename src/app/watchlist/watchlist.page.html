@@ -40,7 +40,16 @@
 
           <div class="movie-info">
             <h2>{{ movie.title }}</h2>
+
+            <ion-button
+              fill="clear"
+              color="danger"
+              (click)="removeFromWatchlist(movie.id); $event.stopPropagation()"
+            >
+              Remove
+            </ion-button>
           </div>
+          
         </div>
       }
     } @else {

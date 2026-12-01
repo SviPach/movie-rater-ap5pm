@@ -3,12 +3,15 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { Preferences } from '@capacitor/preferences';
+import { addIcons } from 'ionicons';
+import { bookmark } from 'ionicons/icons';
 import {
   IonContent,
   IonHeader,
   IonTitle,
   IonToolbar,
   IonIcon,
+  IonButton,
 } from '@ionic/angular';
 
 @Component({
@@ -24,12 +27,17 @@ import {
     FormsModule,
     RouterLink,
     IonIcon,
+    IonButton,
   ],
 })
 export class WatchlistPage {
   movies: any[] = [];
 
-  constructor(private changeDetector: ChangeDetectorRef) {}
+  constructor(private changeDetector: ChangeDetectorRef) {
+    addIcons({
+      bookmark,
+    });
+  }
 
   async ionViewWillEnter() {
     const result = await Preferences.get({
@@ -41,6 +49,19 @@ export class WatchlistPage {
     } else {
       this.movies = [];
     }
+
+    this.changeDetector.detectChanges();
+  }
+
+  async removeFromWatchlist(movieId: number) {
+    this.movies = this.movies.filter(
+      (movie) => movie.id !== movieId,
+    );
+
+    await Preferences.set({
+      key: 'watchlist',
+      value: JSON.stringify(this.movies),
+    });
 
     this.changeDetector.detectChanges();
   }
