@@ -70,4 +70,8 @@ describe('MovieDetailsPage', () => {
     expect(component.movie).toBeNull();
   });
 
+  it('should start with rating 0', () => {
+    expect(component.myRating).toBe(0);
+  });
+
 });
