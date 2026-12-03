@@ -90,7 +90,7 @@
         color="danger"
         expand="block"
         fill="outline"
-        (click)="clearWatchlist()"
+        (click)="openClearWatchlistAlert()"
       >
         Clear Watchlist
       </ion-button>
@@ -99,11 +99,27 @@
   </div>
 
   <ion-alert
+    [isOpen]="isClearHistoryAlertOpen"
+    header="Clear History"
+    message="Are you sure you want to delete your entire history?"
     [buttons]="historyAlertButtons"
+    (didDismiss)="isClearHistoryAlertOpen = false"
   ></ion-alert>
 
   <ion-alert
+    [isOpen]="isClearRatingsAlertOpen"
+    header="Clear Ratings"
+    message="Are you sure you want to delete all your ratings?"
     [buttons]="ratingsAlertButtons"
+    (didDismiss)="isClearRatingsAlertOpen = false"
+  ></ion-alert>
+
+  <ion-alert
+    [isOpen]="isClearWatchlistAlertOpen"
+    header="Clear Watchlist"
+    message="Are you sure you want to delete your entire watchlist?"
+    [buttons]="watchlistAlertButtons"
+    (didDismiss)="isClearWatchlistAlertOpen = false"
   ></ion-alert>
 
 </ion-content>

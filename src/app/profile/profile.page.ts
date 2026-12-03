@@ -21,6 +21,7 @@ export class ProfilePage {
 
   isClearHistoryAlertOpen = false;
   isClearRatingsAlertOpen = false;
+  isClearWatchlistAlertOpen = false;
 
   constructor(private changeDetector: ChangeDetectorRef) {}
 
@@ -107,6 +108,10 @@ export class ProfilePage {
     this.isClearRatingsAlertOpen = true;
   }
 
+  openClearWatchlistAlert() {
+    this.isClearWatchlistAlertOpen = true;
+  }
+
   historyAlertButtons = [
     {
       text: 'Cancel',
@@ -137,6 +142,23 @@ export class ProfilePage {
       role: 'destructive',
       handler: () => {
         this.clearRatings();
+      },
+    },
+  ];
+
+  watchlistAlertButtons = [
+    {
+      text: 'Cancel',
+      role: 'cancel',
+      handler: () => {
+        this.isClearWatchlistAlertOpen = false;
+      },
+    },
+    {
+      text: 'Delete',
+      role: 'destructive',
+      handler: () => {
+        this.clearWatchlist();
       },
     },
   ];
