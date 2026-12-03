@@ -92,6 +92,10 @@ export class MovieDetailsPage {
     });
   }
 
+  async ionViewWillEnter() {
+    await this.loadWatchlist();
+  }
+
   async saveRating() {
     const previousRating = await Preferences.get({
       key: `rating_${this.movieId}`,
