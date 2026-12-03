@@ -2,13 +2,13 @@ import { Component, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Preferences } from '@capacitor/preferences';
-import { IonContent, IonHeader, IonTitle, IonToolbar, IonButton, } from '@ionic/angular';
+import { IonContent, IonHeader, IonTitle, IonToolbar, IonButton, IonAlert, } from '@ionic/angular';
 
 @Component({
   selector: 'app-profile',
   templateUrl: './profile.page.html',
   styleUrls: ['./profile.page.scss'],
-  imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, IonButton, ]
+  imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, IonButton, IonAlert, ]
 })
 export class ProfilePage {
 
@@ -20,6 +20,7 @@ export class ProfilePage {
   lowestMovieRating = 10;
 
   isClearHistoryAlertOpen = false;
+  isClearRatingsAlertOpen = false;
 
   constructor(private changeDetector: ChangeDetectorRef) {}
 
@@ -101,5 +102,43 @@ export class ProfilePage {
   openClearHistoryAlert() {
     this.isClearHistoryAlertOpen = true;
   }
+
+  openClearRatingsAlert() {
+    this.isClearRatingsAlertOpen = true;
+  }
+
+  historyAlertButtons = [
+    {
+      text: 'Cancel',
+      role: 'cancel',
+      handler: () => {
+        this.isClearHistoryAlertOpen = false;
+      },
+    },
+    {
+      text: 'Delete',
+      role: 'destructive',
+      handler: () => {
+        this.clearHistory();
+      },
+    },
+  ];
+
+  ratingsAlertButtons = [
+    {
+      text: 'Cancel',
+      role: 'cancel',
+      handler: () => {
+        this.isClearRatingsAlertOpen = false;
+      },
+    },
+    {
+      text: 'Delete',
+      role: 'destructive',
+      handler: () => {
+        this.clearRatings();
+      },
+    },
+  ];
 
 }
