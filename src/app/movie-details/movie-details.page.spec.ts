@@ -74,4 +74,9 @@ describe('MovieDetailsPage', () => {
     expect(component.myRating).toBe(0);
   });
 
+  it('should keep personal rating separate from movie data', () => {
+    expect(component.myRating).toBe(0);
+    expect(component.movie).toBeNull();
+  });
+
 });
