@@ -71,12 +71,24 @@ export class MovieDetailsPage {
 
     const id = Number(this.movieId);
 
-    this.tmdb.getMovieDetails(id).subscribe(async (response) => {
-      this.movie = response;
-      await this.loadWatchlist();
-      await this.saveHistoryEvent('opened');
-      console.log("Movie details:", this.movie);
-      this.changeDetector.detectChanges();
+    this.tmdb.getMovieDetails(id).subscribe({
+      next: async (response) => {
+        this.movie = response;
+        await this.saveMovieOffline();
+        await this.loadWatchlist();
+        await this.saveHistoryEvent('opened');
+        this.changeDetector.detectChanges();
+      },
+      error: async () => {
+        await this.loadMovieOffline();
+
+        if (this.movie) {
+          await this.loadWatchlist();
+          await this.saveHistoryEvent('opened');
+        }
+
+        this.changeDetector.detectChanges();
+      },
     });
   }
 
@@ -153,6 +165,28 @@ export class MovieDetailsPage {
       key: 'history',
       value: JSON.stringify(events),
     });
+  }
+
+  async saveMovieOffline() {
+    const result = await Preferences.get({
+      key: `movie_${this.movie.id}`,
+    });
+
+    await Preferences.set({
+      key: `movie_${this.movie.id}`,
+      value: JSON.stringify(this.movie),
+    });
+  }
+
+  async loadMovieOffline() {
+    const result = await Preferences.get({
+      key: `movie_${this.movieId}`,
+    });
+
+    if (result.value) {
+      this.movie = JSON.parse(result.value);
+      this.changeDetector.detectChanges();
+    }
   }
 
   async loadWatchlist() {
