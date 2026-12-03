@@ -62,9 +62,11 @@
       
     </div>
 
-    <div class="empty-state" *ngIf="filteredMovies.length === 0">
-      <h3>No movies found</h3>
-      <p>Try searching for another title.</p>
-    </div>
+    @if (filteredMovies.length === 0) {
+      <div class="empty-state">
+        <h3>No movies found</h3>
+        <p>Try searching for another title.</p>
+      </div>
+    }
   </section>
 </ion-content>
