@@ -1,4 +1,4 @@
-import { Component, ChangeDetectorRef } from '@angular/core';
+import { Component, ChangeDetectorRef, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Preferences } from '@capacitor/preferences';
@@ -23,7 +23,7 @@ export class ProfilePage {
   isClearRatingsAlertOpen = false;
   isClearWatchlistAlertOpen = false;
 
-  constructor(private changeDetector: ChangeDetectorRef) {}
+  private changeDetector = inject(ChangeDetectorRef);
 
   async ionViewWillEnter() {
 

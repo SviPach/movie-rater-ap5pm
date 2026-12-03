@@ -1,4 +1,4 @@
-import { Component, ChangeDetectorRef } from '@angular/core';
+import { Component, ChangeDetectorRef, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -33,10 +33,10 @@ import {
 export class WatchlistPage {
   movies: any[] = [];
 
-  constructor(private changeDetector: ChangeDetectorRef) {
-    addIcons({
-      bookmark,
-    });
+  private changeDetector = inject(ChangeDetectorRef);
+
+  constructor() {
+    addIcons({ bookmark });
   }
 
   async ionViewWillEnter() {

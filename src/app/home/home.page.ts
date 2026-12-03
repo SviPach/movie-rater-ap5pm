@@ -1,4 +1,4 @@
-import { Component, ChangeDetectorRef } from '@angular/core';
+import { Component, ChangeDetectorRef, inject } from '@angular/core';
 import { Tmdb } from '../services/tmdb';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -45,10 +45,10 @@ export class HomePage {
 
   searchTerm = '';
 
-  constructor(
-    private tmdb: Tmdb,
-    private changeDetector: ChangeDetectorRef,
-  ) {
+  private tmdb = inject(Tmdb);
+  private changeDetector = inject(ChangeDetectorRef);
+
+  constructor() {
     this.tmdb.getPopularMovies().subscribe((response) => {
       this.movies = (response as any).results;
       this.changeDetector.detectChanges();
@@ -61,7 +61,6 @@ export class HomePage {
       addIcons({
         bookmark,
       });
-
     });
   }
   

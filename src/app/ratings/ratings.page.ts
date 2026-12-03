@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Component, ChangeDetectorRef, inject } from '@angular/core';
 import { Preferences } from '@capacitor/preferences';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -15,7 +15,7 @@ export class RatingsPage {
 
   movies: any[] = [];
 
-  constructor(private changeDetector: ChangeDetectorRef) { }
+  private changeDetector = inject(ChangeDetectorRef);
 
   async ionViewWillEnter() {
     this.movies = [];

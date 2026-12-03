@@ -1,4 +1,4 @@
-import { Component, ChangeDetectorRef } from '@angular/core';
+import { Component, ChangeDetectorRef, inject } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { FormsModule } from '@angular/forms';
@@ -54,16 +54,18 @@ export class MovieDetailsPage {
 
   isInWatchlist = false;
 
-  constructor(
-    private route: ActivatedRoute,
-    private tmdb: Tmdb,
-    private changeDetector: ChangeDetectorRef,
-  ) {
-    this.movieId = this.route.snapshot.paramMap.get("id");
+  private route = inject(ActivatedRoute);
+  private tmdb = inject(Tmdb);
+  private changeDetector = inject(ChangeDetectorRef);
+
+  constructor() {
+    this.movieId = this.route.snapshot.paramMap.get('id');
+
     this.route.queryParamMap.subscribe((params) => {
       this.fromPage = params.get('from') || 'home';
       this.changeDetector.detectChanges();
     });
+
     console.log('Returning to:', this.fromPage);
     console.log('Current movie ID:', this.movieId);
 

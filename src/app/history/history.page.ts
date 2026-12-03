@@ -1,4 +1,4 @@
-import { Component, ChangeDetectorRef } from '@angular/core';
+import { Component, ChangeDetectorRef, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Preferences } from '@capacitor/preferences';
@@ -25,7 +25,7 @@ export class HistoryPage {
 
   private historyKey = 'history';
 
-  constructor(private changeDetector: ChangeDetectorRef) {}
+  private changeDetector = inject(ChangeDetectorRef);
 
   async ionViewWillEnter() {
     const result = await Preferences.get({
