@@ -68,31 +68,34 @@
         color="danger"
         expand="block"
         fill="outline"
-        (click)="openClearDataAlert()"
+        (click)="clearHistory()"
       >
-        Clear App Data
+        Clear History
+      </ion-button>
+    </div>
+
+    <div class="clear-data-section">
+      <ion-button
+        color="danger"
+        expand="block"
+        fill="outline"
+        (click)="clearRatings()"
+      >
+        Clear Ratings
+      </ion-button>
+    </div>
+
+    <div class="clear-data-section">
+      <ion-button
+        color="danger"
+        expand="block"
+        fill="outline"
+        (click)="clearWatchlist()"
+      >
+        Clear Watchlist
       </ion-button>
     </div>
 
   </div>
-
-  <ion-alert
-    [isOpen]="isClearAlertOpen"
-    header="Clear App Data"
-    message="Are you sure you want to delete all your ratings and history?"
-    [buttons]="[
-      {
-        text: 'Cancel',
-        role: 'cancel',
-        handler: () => isClearAlertOpen = false
-      },
-      {
-        text: 'Delete',
-        role: 'destructive',
-        handler: () => clearAppData()
-      }
-    ]"
-    (didDismiss)="isClearAlertOpen = false"
-  ></ion-alert>
 
 </ion-content>

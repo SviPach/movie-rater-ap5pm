@@ -2,13 +2,13 @@ import { Component, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Preferences } from '@capacitor/preferences';
-import { IonContent, IonHeader, IonTitle, IonToolbar, IonButton, IonAlert, } from '@ionic/angular';
+import { IonContent, IonHeader, IonTitle, IonToolbar, IonButton, } from '@ionic/angular';
 
 @Component({
   selector: 'app-profile',
   templateUrl: './profile.page.html',
   styleUrls: ['./profile.page.scss'],
-  imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, IonButton, IonAlert, ]
+  imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, IonButton, ]
 })
 export class ProfilePage {
 
@@ -18,8 +18,6 @@ export class ProfilePage {
   topMovieRating = 0;
   lowestMovieTitle = '';
   lowestMovieRating = 10;
-
-  isClearAlertOpen = false;
 
   constructor(private changeDetector: ChangeDetectorRef) {}
 
@@ -68,34 +66,34 @@ export class ProfilePage {
 
   }
 
-  openClearDataAlert() {
-    this.isClearAlertOpen = true;
+  async clearHistory() {
+    await Preferences.remove({
+      key: 'history',
+    });
+
+    this.changeDetector.detectChanges();
   }
 
-  async clearAppData() {
+  async clearRatings() {
     const result = await Preferences.keys();
 
     const ratingKeys = result.keys.filter((key) =>
       key.startsWith('rating_'),
     );
 
-    // console.log('Profile rating keys:', ratingKeys);
-
     for (const key of ratingKeys) {
       await Preferences.remove({ key });
     }
 
-    await Preferences.remove({ key: 'history' });
+    this.changeDetector.detectChanges();
+  }
 
-    const check = await Preferences.keys();
-    console.log('Remaining keys:', check.keys);
+  async clearWatchlist() {
+    await Preferences.remove({
+      key: 'watchlist',
+    });
 
-    this.ratedMoviesCount = 0;
-    this.averageRating = 0;
-    this.topMovieTitle = '';
-    this.topMovieRating = 0;
-    this.lowestMovieTitle = '';
-    this.lowestMovieRating = 10;
+    this.changeDetector.detectChanges();
   }
 
 }
