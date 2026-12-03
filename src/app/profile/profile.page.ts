@@ -19,6 +19,8 @@ export class ProfilePage {
   lowestMovieTitle = '';
   lowestMovieRating = 10;
 
+  isClearHistoryAlertOpen = false;
+
   constructor(private changeDetector: ChangeDetectorRef) {}
 
   async ionViewWillEnter() {
@@ -94,6 +96,10 @@ export class ProfilePage {
     });
 
     this.changeDetector.detectChanges();
+  }
+
+  openClearHistoryAlert() {
+    this.isClearHistoryAlertOpen = true;
   }
 
 }

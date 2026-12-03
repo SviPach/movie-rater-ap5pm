@@ -68,7 +68,7 @@
         color="danger"
         expand="block"
         fill="outline"
-        (click)="clearHistory()"
+        (click)="openClearHistoryAlert()"
       >
         Clear History
       </ion-button>
@@ -97,5 +97,24 @@
     </div>
 
   </div>
+
+  <ion-alert
+    [isOpen]="isClearHistoryAlertOpen"
+    header="Clear History"
+    message="Are you sure you want to delete your event history?"
+    [buttons]="[
+      {
+        text: 'Cancel',
+        role: 'cancel',
+        handler: () => isClearHistoryAlertOpen = false
+      },
+      {
+        text: 'Delete',
+        role: 'destructive',
+        handler: () => clearHistory()
+      }
+    ]"
+    (didDismiss)="isClearHistoryAlertOpen = false"
+  ></ion-alert>
 
 </ion-content>
