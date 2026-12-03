@@ -26,38 +26,40 @@
     </div>
 
     <div class="movies-grid">
-      <article
-        class="movie-card"
-        *ngFor="let movie of filteredMovies"
-        [routerLink]="['/tabs/movie', movie.id]"
-      >
-        @if (movie.poster_path) {
-          <div class="poster-wrapper">
-            <img
-              class="movie-poster"
-              [src]="'https://image.tmdb.org/t/p/w500' + movie.poster_path"
-              [alt]="movie.title + ' poster'"
-              loading="lazy"
-            />
+      @for (movie of filteredMovies; track movie.id) {
+        <article
+          class="movie-card"
+          [routerLink]="['/tabs/movie', movie.id]"
+        >
+          @if (movie.poster_path) {
+            <div class="poster-wrapper">
+              <img
+                class="movie-poster"
+                [src]="'https://image.tmdb.org/t/p/w500' + movie.poster_path"
+                [alt]="movie.title + ' poster'"
+                loading="lazy"
+              />
 
-            @if (watchlistIds.includes(movie.id)) {
-              <ion-icon
-                name="bookmark"
-                class="watchlist-icon"
-              ></ion-icon>
-            }
-          </div>
-        } @else {
-          <div class="movie-poster no-poster">
-            No poster
-          </div>
-        }
+              @if (watchlistIds.includes(movie.id)) {
+                <ion-icon
+                  name="bookmark"
+                  class="watchlist-icon"
+                ></ion-icon>
+              }
+            </div>
+          } @else {
+            <div class="movie-poster no-poster">
+              No poster
+            </div>
+          }
 
-        <div class="movie-info">
-          <h3>{{ movie.title }}</h3>
-          <p>{{ movie.release_date }}</p>
-        </div>
-      </article>
+          <div class="movie-info">
+            <h3>{{ movie.title }}</h3>
+            <p>{{ movie.release_date }}</p>
+          </div>
+        </article>
+      }
+      
     </div>
 
     <div class="empty-state" *ngIf="filteredMovies.length === 0">
