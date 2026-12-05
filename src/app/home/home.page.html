@@ -32,6 +32,16 @@
         </ion-select-option>
       }
     </ion-select>
+
+    <ion-select
+      [(ngModel)]="sortOrder"
+      interface="popover"
+      placeholder="Sort by date"
+    >
+      <ion-select-option value="default">Default order</ion-select-option>
+      <ion-select-option value="newest">Newest first</ion-select-option>
+      <ion-select-option value="oldest">Oldest first</ion-select-option>
+    </ion-select>
   </div>
 
   <section class="movies-section">
@@ -41,7 +51,7 @@
     </div>
 
     <div class="movies-grid">
-      @for (movie of filteredMovies; track movie.id) {
+      @for (movie of sortedMovies; track movie.id) {
         <article
           class="movie-card"
           [routerLink]="['/tabs/movie', movie.id]"

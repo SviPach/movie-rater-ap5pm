@@ -138,14 +138,19 @@ ion-content {
 }
 
 .filter-section {
+  display: flex;
+  gap: 10px;
   padding: 0 16px 12px;
 
   ion-select {
+    flex: 1;
+    min-width: 0;
     background: #1e1e1e;
     color: #ffffff;
     border-radius: 10px;
-    padding: 12px 16px;
+    padding: 12px;
     --placeholder-color: #999999;
+    font-size: 14px;
   }
 }
 

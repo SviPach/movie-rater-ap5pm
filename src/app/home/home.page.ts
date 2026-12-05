@@ -52,6 +52,7 @@ export class HomePage {
   searchTerm = '';
   hasSearchError = false;
   selectedGenre = 'all';
+  sortOrder = 'default';
   currentPage = 1;
   totalPages = 1;
 
@@ -70,7 +71,7 @@ export class HomePage {
     this.loadPopularMovies();
 
     this.loadGenres();
-    
+
   }
 
   loadPopularMovies() {
@@ -195,6 +196,24 @@ export class HomePage {
     if (this.selectedGenre !== 'all') {
       movies = movies.filter((movie) =>
         movie.genre_ids.includes(Number(this.selectedGenre)),
+      );
+    }
+
+    return movies;
+  }
+
+  get sortedMovies(): Movie[] {
+    const movies = [...this.filteredMovies];
+
+    if (this.sortOrder === 'newest') {
+      return movies.sort((a, b) =>
+        b.release_date.localeCompare(a.release_date),
+      );
+    }
+
+    if (this.sortOrder === 'oldest') {
+      return movies.sort((a, b) =>
+        a.release_date.localeCompare(b.release_date),
       );
     }
 
