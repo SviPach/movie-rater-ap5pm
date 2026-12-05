@@ -44,12 +44,14 @@ export class HomePage {
   watchlistIds: number[] = [];
 
   searchTerm = '';
+  hasSearchError = false;
 
   private tmdb = inject(Tmdb);
   private changeDetector = inject(ChangeDetectorRef);
 
   constructor() {
-    this.tmdb.getPopularMovies().subscribe((response) => {
+    this.tmdb.getPopularMovies().subscribe({
+      next: (response) => {
       this.movies = (response as any).results;
       this.changeDetector.detectChanges();
 
@@ -61,7 +63,12 @@ export class HomePage {
       addIcons({
         bookmark,
       });
-    });
+    },
+    error: () => {
+      this.hasSearchError = true;
+      this.changeDetector.detectChanges();
+    },
+  });
   }
   
   async ionViewWillEnter() {
@@ -71,14 +78,23 @@ export class HomePage {
   searchMovies() {
     const query = this.searchTerm.trim();
 
+    this.hasSearchError = false;
+
     if (!query) {
       this.searchResults = [];
       return;
     }
 
-    this.tmdb.searchMovies(query).subscribe((response: any) => {
-      this.searchResults = response.results;
-      this.changeDetector.detectChanges();
+    this.tmdb.searchMovies(query).subscribe({
+      next: (response: any) => {
+        this.searchResults = response.results;
+        this.changeDetector.detectChanges();
+      },
+      error: () => {
+        this.hasSearchError = true;
+        this.searchResults = [];
+        this.changeDetector.detectChanges();
+      },
     });
   }
 
