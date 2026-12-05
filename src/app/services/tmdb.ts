@@ -39,4 +39,16 @@ export class Tmdb {
             },
         });
     }
+
+    discoverMovies(genreId: number) {
+        return this.http.get(
+            `${this.apiUrl}/discover/movie?with_genres=${genreId}&sort_by=popularity.desc`,
+            {
+            headers: {
+                Authorization: `Bearer ${this.apiToken}`,
+            },
+            },
+        );
+    }
+
 }

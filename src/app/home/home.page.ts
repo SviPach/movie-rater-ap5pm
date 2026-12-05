@@ -90,6 +90,26 @@ export class HomePage {
       },
     });
   }
+
+  loadMoviesByGenre() {
+    if (this.selectedGenre === 'all') {
+      this.loadPopularMovies();
+      return;
+    }
+
+    this.hasSearchError = false;
+
+    this.tmdb.discoverMovies(Number(this.selectedGenre)).subscribe({
+      next: (response: any) => {
+        this.movies = response.results;
+        this.changeDetector.detectChanges();
+      },
+      error: () => {
+        this.hasSearchError = true;
+        this.changeDetector.detectChanges();
+      },
+    });
+  }
   
   async ionViewWillEnter() {
     await this.loadWatchlistIds();
@@ -122,7 +142,11 @@ export class HomePage {
   searchResults: Movie[] = [];
 
   get filteredMovies(): Movie[] {
-    let movies = this.searchTerm.trim() ? this.searchResults : this.movies;
+    if (!this.searchTerm.trim()) {
+      return this.movies;
+    }
+
+    let movies = this.searchResults;
 
     if (this.selectedGenre !== 'all') {
       movies = movies.filter((movie) =>
