@@ -36,4 +36,15 @@ export class TabsPage {
       bookmarkOutline
     });
   }
+
+  onHomeClick() {
+    setTimeout(() => {
+      const content = document.querySelector(
+        'ion-router-outlet ion-content',
+      ) as HTMLIonContentElement | null;
+
+      content?.scrollToTop(300);
+    }, 100);
+  }
+
 }
