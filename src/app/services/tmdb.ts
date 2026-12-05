@@ -51,4 +51,12 @@ export class Tmdb {
         );
     }
 
+    getGenres() {
+        return this.http.get(`${this.apiUrl}/genre/movie/list`, {
+            headers: {
+            Authorization: `Bearer ${this.apiToken}`,
+            },
+        });
+    }
+
 }

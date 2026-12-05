@@ -55,16 +55,8 @@ export class HomePage {
   currentPage = 1;
   totalPages = 1;
 
-  genres = [
+  genres: any[] = [
     { id: 'all', name: 'All genres' },
-    { id: 28, name: 'Action' },
-    { id: 12, name: 'Adventure' },
-    { id: 16, name: 'Animation' },
-    { id: 35, name: 'Comedy' },
-    { id: 18, name: 'Drama' },
-    { id: 27, name: 'Horror' },
-    { id: 878, name: 'Science Fiction' },
-    { id: 53, name: 'Thriller' },
   ];
 
   private tmdb = inject(Tmdb);
@@ -76,6 +68,9 @@ export class HomePage {
     });
 
     this.loadPopularMovies();
+
+    this.loadGenres();
+    
   }
 
   loadPopularMovies() {
@@ -84,6 +79,23 @@ export class HomePage {
     this.tmdb.getPopularMovies().subscribe({
       next: (response) => {
         this.movies = (response as any).results;
+        this.changeDetector.detectChanges();
+      },
+      error: () => {
+        this.hasSearchError = true;
+        this.changeDetector.detectChanges();
+      },
+    });
+  }
+
+  loadGenres() {
+    this.tmdb.getGenres().subscribe({
+      next: (response: any) => {
+        this.genres = [
+          { id: 'all', name: 'All genres' },
+          ...response.genres,
+        ];
+
         this.changeDetector.detectChanges();
       },
       error: () => {
