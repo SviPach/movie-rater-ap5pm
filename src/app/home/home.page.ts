@@ -231,6 +231,14 @@ export class HomePage {
       );
     }
 
+    if (this.sortOrder === 'votes-high') {
+      return movies.sort((a, b) => b.vote_count - a.vote_count);
+    }
+
+    if (this.sortOrder === 'votes-low') {
+      return movies.sort((a, b) => a.vote_count - b.vote_count);
+    }
+
     return movies;
   }
 
