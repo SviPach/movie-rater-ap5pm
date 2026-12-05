@@ -50,25 +50,26 @@ export class HomePage {
   private changeDetector = inject(ChangeDetectorRef);
 
   constructor() {
+    addIcons({
+      bookmark,
+    });
+
+    this.loadPopularMovies();
+  }
+
+  loadPopularMovies() {
+    this.hasSearchError = false;
+
     this.tmdb.getPopularMovies().subscribe({
       next: (response) => {
-      this.movies = (response as any).results;
-      this.changeDetector.detectChanges();
-
-      // console.log('First movie:', this.movies[0]?.title);
-      // console.log('Movies count:', this.movies.length);
-      // console.log('Search term:', this.searchTerm);
-      // console.log('Filtered movies:', this.filteredMovies);
-
-      addIcons({
-        bookmark,
-      });
-    },
-    error: () => {
-      this.hasSearchError = true;
-      this.changeDetector.detectChanges();
-    },
-  });
+        this.movies = (response as any).results;
+        this.changeDetector.detectChanges();
+      },
+      error: () => {
+        this.hasSearchError = true;
+        this.changeDetector.detectChanges();
+      },
+    });
   }
   
   async ionViewWillEnter() {
