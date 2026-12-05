@@ -67,6 +67,14 @@
         @if (hasSearchError) {
           <h3>No internet connection</h3>
           <p>Please check your internet connection and try again.</p>
+
+          <ion-button
+            (click)="loadPopularMovies()"
+            color="warning"
+            fill="solid"
+          >
+            Retry
+          </ion-button>
         } @else {
           <h3>No movies found</h3>
           <p>Try searching for another title.</p>

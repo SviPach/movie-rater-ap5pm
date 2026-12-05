@@ -13,6 +13,7 @@ import {
   IonToolbar,
   IonSearchbar,
   IonIcon,
+  IonButton,
 } from '@ionic/angular';
 
 interface Movie {
@@ -37,6 +38,7 @@ interface Movie {
     IonToolbar,
     IonSearchbar,
     IonIcon,
+    IonButton,
   ],
 })
 export class HomePage {
