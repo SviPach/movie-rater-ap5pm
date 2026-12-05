@@ -40,9 +40,9 @@ export class Tmdb {
         });
     }
 
-    discoverMovies(genreId: number) {
+    discoverMovies(genreId: number, page: number = 1) {
         return this.http.get(
-            `${this.apiUrl}/discover/movie?with_genres=${genreId}&sort_by=popularity.desc`,
+            `${this.apiUrl}/discover/movie?with_genres=${genreId}&sort_by=popularity.desc&page=${page}`,
             {
             headers: {
                 Authorization: `Bearer ${this.apiToken}`,

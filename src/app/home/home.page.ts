@@ -52,6 +52,7 @@ export class HomePage {
   searchTerm = '';
   hasSearchError = false;
   selectedGenre = 'all';
+  currentPage = 1;
 
   genres = [
     { id: 'all', name: 'All genres' },
@@ -92,6 +93,8 @@ export class HomePage {
   }
 
   loadMoviesByGenre() {
+    this.currentPage = 1;
+
     if (this.selectedGenre === 'all') {
       this.loadPopularMovies();
       return;
@@ -99,12 +102,38 @@ export class HomePage {
 
     this.hasSearchError = false;
 
-    this.tmdb.discoverMovies(Number(this.selectedGenre)).subscribe({
+    this.tmdb.discoverMovies(
+      Number(this.selectedGenre),
+      this.currentPage,
+    ).subscribe({
       next: (response: any) => {
         this.movies = response.results;
         this.changeDetector.detectChanges();
       },
       error: () => {
+        this.hasSearchError = true;
+        this.changeDetector.detectChanges();
+      },
+    });
+  }
+
+  loadMoreMovies() {
+    if (this.selectedGenre === 'all') {
+      return;
+    }
+
+    this.currentPage++;
+
+    this.tmdb.discoverMovies(
+      Number(this.selectedGenre),
+      this.currentPage,
+    ).subscribe({
+      next: (response: any) => {
+        this.movies = [...this.movies, ...response.results];
+        this.changeDetector.detectChanges();
+      },
+      error: () => {
+        this.currentPage--;
         this.hasSearchError = true;
         this.changeDetector.detectChanges();
       },

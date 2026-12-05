@@ -77,6 +77,18 @@
       
     </div>
 
+    @if (selectedGenre !== 'all' && filteredMovies.length > 0) {
+      <div class="load-more-section">
+        <ion-button
+          color="warning"
+          fill="solid"
+          (click)="loadMoreMovies()"
+        >
+          Load more
+        </ion-button>
+      </div>
+    }
+
     @if (filteredMovies.length === 0) {
       <div class="empty-state">
         @if (hasSearchError) {
