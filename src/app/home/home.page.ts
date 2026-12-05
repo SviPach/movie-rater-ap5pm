@@ -14,6 +14,8 @@ import {
   IonSearchbar,
   IonIcon,
   IonButton,
+  IonSelect,
+  IonSelectOption,
 } from '@ionic/angular';
 
 interface Movie {
@@ -39,6 +41,8 @@ interface Movie {
     IonSearchbar,
     IonIcon,
     IonButton,
+    IonSelect,
+    IonSelectOption,
   ],
 })
 export class HomePage {
@@ -47,6 +51,19 @@ export class HomePage {
 
   searchTerm = '';
   hasSearchError = false;
+  selectedGenre = 'all';
+
+  genres = [
+    { id: 'all', name: 'All genres' },
+    { id: 28, name: 'Action' },
+    { id: 12, name: 'Adventure' },
+    { id: 16, name: 'Animation' },
+    { id: 35, name: 'Comedy' },
+    { id: 18, name: 'Drama' },
+    { id: 27, name: 'Horror' },
+    { id: 878, name: 'Science Fiction' },
+    { id: 53, name: 'Thriller' },
+  ];
 
   private tmdb = inject(Tmdb);
   private changeDetector = inject(ChangeDetectorRef);
@@ -105,11 +122,15 @@ export class HomePage {
   searchResults: Movie[] = [];
 
   get filteredMovies(): Movie[] {
-    if (!this.searchTerm.trim()) {
-      return this.movies;
+    let movies = this.searchTerm.trim() ? this.searchResults : this.movies;
+
+    if (this.selectedGenre !== 'all') {
+      movies = movies.filter((movie) =>
+        movie.genre_ids.includes(Number(this.selectedGenre)),
+      );
     }
 
-    return this.searchResults;
+    return movies;
   }
 
   async loadWatchlistIds() {

@@ -19,6 +19,20 @@
     ></ion-searchbar>
   </div>
 
+  <div class="filter-section">
+    <ion-select
+      [(ngModel)]="selectedGenre"
+      interface="popover"
+      placeholder="All genres"
+    >
+      @for (genre of genres; track genre.id) {
+        <ion-select-option [value]="genre.id">
+          {{ genre.name }}
+        </ion-select-option>
+      }
+    </ion-select>
+  </div>
+
   <section class="movies-section">
     <div class="section-heading">
       <h2>Popular Movies</h2>

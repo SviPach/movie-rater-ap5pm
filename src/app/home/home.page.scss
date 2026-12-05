@@ -136,3 +136,15 @@ ion-content {
   padding: 3px;
   z-index: 2;
 }
+
+.filter-section {
+  padding: 0 16px 12px;
+
+  ion-select {
+    background: #1e1e1e;
+    color: #ffffff;
+    border-radius: 10px;
+    padding: 12px 16px;
+    --placeholder-color: #999999;
+  }
+}
