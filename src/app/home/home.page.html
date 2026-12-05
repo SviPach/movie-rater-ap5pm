@@ -84,7 +84,7 @@
             <h3>{{ movie.title }}</h3>
             <p>{{ movie.release_date }}</p>
             <p class="movie-rating">
-              ⭐ {{ movie.vote_average | number:'1.1-1' }}
+              ⭐ {{ movie.vote_average | number:'1.1-1' }} · {{ movie.vote_count | number }} votes
             </p>
           </div>
         </article>
