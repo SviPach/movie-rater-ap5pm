@@ -53,6 +53,7 @@ export class HomePage {
   hasSearchError = false;
   selectedGenre = 'all';
   currentPage = 1;
+  totalPages = 1;
 
   genres = [
     { id: 'all', name: 'All genres' },
@@ -108,6 +109,7 @@ export class HomePage {
     ).subscribe({
       next: (response: any) => {
         this.movies = response.results;
+        this.totalPages = response.total_pages;
         this.changeDetector.detectChanges();
       },
       error: () => {
@@ -130,6 +132,7 @@ export class HomePage {
     ).subscribe({
       next: (response: any) => {
         this.movies = [...this.movies, ...response.results];
+        this.totalPages = response.total_pages;
         this.changeDetector.detectChanges();
       },
       error: () => {
